@@ -21,16 +21,16 @@
     "build-desktop": "npm run build-web && electron-builder --publish never"
   },
   "dependencies": {
-    "@expo/metro-runtime": "~58.0.17",
+    "@expo/metro-runtime": "~58.0.19",
     "@expo/vector-icons": "^15.0.2",
     "color": "^5.0.3",
-    "expo": "~58.1.0",
+    "expo": "~58.1.2",
     "expo-clipboard": "~58.0.4",
     "expo-font": "~58.0.12",
     "expo-splash-screen": "~58.0.15",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-native": "0.88.1",
+    "react-native": "0.88.2",
     "react-native-paper": "^5.15.5",
     "react-native-safe-area-context": "~5.11.1",
     "react-native-svg": "15.16.2",
@@ -39,7 +39,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.2",
-    "electron": "^45.5.0",
+    "electron": "^45.6.2",
     "electron-builder": "^26.18.0",
     "eslint": "^10.16.0",
     "eslint-plugin-react-hooks": "^7.1.1",
