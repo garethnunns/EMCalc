@@ -106,7 +106,8 @@ export function validMac(mac) {
  * @param {Object} mac - { chip, macos, connection, betterDisplay }
  */
 export function macMaxWidth({ chip, macos, connection, betterDisplay }) {
-  if (['hdmi20', 'hdmi14', 'dvid'].includes(connection)) return 4096
+  // only DP 1.2 goes over 4096 into Event Master
+  if (['dp11', 'hdmi20', 'hdmi14', 'dvid'].includes(connection)) return 4096
   if (connection === 'dual') return 6144
   if (generation(chip) === 'M1') return macos === '12' ? 8192 : 6144 // BetterDisplay doesn't help M1
   if (betterDisplay) return macos === '26' ? 8192 : 7680
