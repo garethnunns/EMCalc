@@ -191,8 +191,8 @@ export default class Calc extends React.Component {
                 value={this.state.hPx}
                 onChange={value => this.onChange('hPx',value)}
                 min="1"
-                max="4096"
-                helperText={this.state.hPx > 4096 ? "≥4096 only supported by DP 1.2 with EM ≥7.1" : ""}
+                max="8192"
+                helperText={this.state.hPx > 4096 ? ">4096 only supported by DP 1.2 with EM ≥7.1" : ""}
                 style={styles.inputCell}
               />
               <CalcInputNum

@@ -21,8 +21,10 @@ describe('Mac output limits', () => {
     assert.equal(betterDisplayHelps('M2'), true)
   })
 
-  it('HDMI 2.0 is 4096 wide, two DP cables 6144', () => {
+  it('HDMI 2.0 and DP 1.1 are 4096 wide, two DP cables 6144', () => {
     assert.equal(macMaxWidth(mac('M4 Pro', '26', 'hdmi20', true)), 4096)
+    assert.equal(macMaxWidth(mac('M4 Pro', '26', 'dp11', true)), 4096)
+    assert.equal(macMaxWidth(mac('M1 Max', '12', 'dp11')), 4096)
     assert.equal(macMaxWidth(mac('M4 Pro', '26', 'dual', true)), 6144)
   })
 
