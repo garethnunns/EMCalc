@@ -92,6 +92,12 @@ test('adds DisplayID to the EDID for formats over 4096 wide', async ({ page }) =
   await expect(page.getByText(/for devices without DisplayID/)).toBeVisible()
 })
 
+test('widths over 4096 get a DP 1.2 note, not an error', async ({ page }) => {
+  await page.goto('/?h=7680&v=2160&hz=60&rb=2')
+  await expect(page.getByText('>4096 only supported by DP 1.2 with EM ≥7.1')).toBeVisible()
+  await expect(page.getByRole('textbox', { name: 'Width' })).not.toHaveAttribute('aria-invalid', 'true')
+})
+
 test('÷1.001 slows the clock, only with reduced blanking v2', async ({ page }) => {
   await page.goto('/?h=1920&v=1080&hz=60&rb=2')
   await expect(page.getByText('133.320')).toBeVisible()

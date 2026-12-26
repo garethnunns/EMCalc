@@ -57,10 +57,11 @@ export default class CalcInputNum extends React.Component {
             ]}
           />
         </View>
-        {this.props.helperText.length > 0 && invalid &&
+        {/* a note: an error when the value's out of range, otherwise info */}
+        {this.props.helperText.length > 0 &&
           <HelperText
-            type="error"
-            visible={invalid}
+            type={invalid ? 'error' : 'info'}
+            visible
           >
             {this.props.helperText}
           </HelperText>
